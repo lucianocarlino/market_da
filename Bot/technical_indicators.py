@@ -48,3 +48,11 @@ def rsi(data, periods=14):
     down = -seed[seed < 0].sum() / periods
     rs = up / down if down != 0 else 0
     return 100 - (100 / (1 + rs))
+
+def sma_slope(data):
+    '''
+    Calculate the slope of the Simple Moving Average (SMA)
+    :param data: List or pandas Series of prices
+    :return: List of SMA slope values
+    '''
+    return np.gradient(data)
